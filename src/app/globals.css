@@ -1,26 +1,194 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-brand: #ff8a3d;
+  --color-brand-deep: #fe6511;
+  --color-ink: #231f20;
+  --color-line: #8f542e;
+  --color-snow: #f7f2f2;
+  --color-body: #d2d2d2;
+
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --font-inter: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poetsen One", "Inter Variable", sans-serif;
+
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-twinkle: twinkle 3.2s ease-in-out infinite;
+  --animate-spin-slow: spin 40s linear infinite;
+  --animate-sparkle: sparkle 2.6s ease-in-out infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes sparkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.75); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8) rotate(0deg); }
+  50% { opacity: 0.6; transform: scale(1.1) rotate(20deg); }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  overflow-x: clip;
+  background: #000;
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+body {
+  background: #000;
+  color: var(--color-snow);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection { background: var(--color-brand); color: #fff; }
+
+/* Shared container: 1400px content inside 1920 artboard (260px gutters) */
+@utility container-x {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (width >= 768px) { padding-inline: 32px; }
+}
+
+/* Orange primary button skin from the design */
+@utility btn-primary {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 56px;
+  padding-inline: 28px;
+  border-radius: 12px;
+  border: 1px solid #fff;
+  color: var(--color-snow);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: nowrap;
+  background-image: url("/img/ui/noise.webp"), linear-gradient(to bottom, #ff8a3d, #fe6511);
+  background-size: 307px 307px, 100% 100%;
+  background-blend-mode: plus-lighter, normal;
+  box-shadow:
+    inset 0 1px 16px 0 #ffeddb,
+    inset 0 1px 4px 0 #ffeddb,
+    0 24.7px 16px rgba(255, 138, 61, 0.2),
+    0 4px 2px rgba(255, 138, 61, 0.16);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  &:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+    box-shadow:
+      inset 0 1px 16px 0 #ffeddb,
+      inset 0 1px 4px 0 #ffeddb,
+      0 30px 30px rgba(255, 138, 61, 0.35),
+      0 6px 4px rgba(255, 138, 61, 0.2);
+  }
+  &:active { transform: translateY(0) scale(0.98); }
+}
+
+@utility btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 56px;
+  padding-inline: 24px;
+  border-radius: 12px;
+  border: 1px solid #fdf5a6;
+  color: var(--color-snow);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.02);
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  &:hover {
+    background: rgba(255, 138, 61, 0.12);
+    border-color: var(--color-brand);
+    transform: translateY(-2px);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--color-line);
+  background: var(--color-ink);
+  color: var(--color-brand);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Gradient border helper (works with translucent fills):
+   set --gb-fill (inner background) and --gb (border gradient). Element must be positioned. */
+@utility gborder {
+  background: var(--gb-fill, #231f20);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--gb, linear-gradient(135deg, rgba(253, 245, 166, 0.7), rgba(255, 138, 61, 0.7)));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+}
+
+@utility btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 56px;
+  padding-inline: 28px;
+  border-radius: 12px;
+  color: var(--color-brand);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--btn-fill, #231f20), var(--btn-fill, #231f20)) padding-box,
+    linear-gradient(135deg, rgba(253, 245, 166, 0.7), rgba(255, 138, 61, 0.7)) border-box;
+  transition: color 0.25s ease, background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  &:hover {
+    color: #fff;
+    transform: translateY(-2px);
+    background:
+      linear-gradient(to bottom, #ff8a3d, #fe6511) padding-box,
+      linear-gradient(135deg, #fdf5a6, #ff8a3d) border-box;
+    box-shadow: 0 16px 30px -10px rgba(255, 138, 61, 0.5);
+  }
 }

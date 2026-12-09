@@ -1,0 +1,14 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-4" y="-4" width="40" height="40"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(2px);clip-path:url(#bgblur_0_1_10576_clip_path);height:100%;width:100%"></div></foreignObject><g data-figma-bg-blur-radius="4">
+<rect width="32" height="32" rx="4" fill="url(#paint0_linear_1_10576)"/>
+<path d="M13.7551 10.75C13.4103 11.152 13.2129 11.6695 13.2129 12.2149V19.7851C13.2129 20.3305 13.4103 20.848 13.7551 21.25H12.2422C12.587 20.848 12.7844 20.3305 12.7844 19.7851V12.2149C12.7844 11.6695 12.587 11.152 12.2422 10.75H13.7551Z" stroke-width="1.52539" stroke="#F7F2F2"/>
+<path d="M19.7551 10.75C19.4103 11.152 19.2129 11.6695 19.2129 12.2149V19.7851C19.2129 20.3305 19.4103 20.848 19.7551 21.25H18.2422C18.587 20.848 18.7844 20.3305 18.7844 19.7851V12.2149C18.7844 11.6695 18.587 11.152 18.2422 10.75H19.7551Z" stroke-width="1.52539" stroke="#F7F2F2"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_1_10576_clip_path" transform="translate(4 4)"><rect width="32" height="32" rx="4"/>
+</clipPath><linearGradient id="paint0_linear_1_10576" x1="16" y1="0" x2="16" y2="32" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF8A3D"/>
+<stop offset="1" stop-color="#FE6511" stop-opacity="0.7"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,0 +1,13 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-4" y="-4" width="40" height="40"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(2px);clip-path:url(#bgblur_0_1_10565_clip_path);height:100%;width:100%"></div></foreignObject><g data-figma-bg-blur-radius="4">
+<rect width="32" height="32" rx="4" fill="url(#paint0_linear_1_10565)"/>
+<path d="M16.7682 10.6643C16.4178 11.0728 16.2172 11.5987 16.2172 12.153V19.8462C16.2172 20.4005 16.4178 20.9264 16.7682 21.3349H15.2307C15.5811 20.9264 15.7817 20.4005 15.7817 19.8462V12.153C15.7817 11.5987 15.5811 11.0728 15.2307 10.6643H16.7682Z" stroke-width="1.52539" stroke="white"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_1_10565_clip_path" transform="translate(4 4)"><rect width="32" height="32" rx="4"/>
+</clipPath><linearGradient id="paint0_linear_1_10565" x1="16" y1="0" x2="16" y2="32" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF8A3D"/>
+<stop offset="1" stop-color="#FE6511" stop-opacity="0.7"/>
+</linearGradient>
+</defs>
+</svg>
