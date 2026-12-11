@@ -53,17 +53,20 @@ export function KeyFeatures() {
     const el = track.current;
     if (!el) return;
     const card = el.querySelector<HTMLElement>("[data-card]");
-    el.scrollBy({ left: dir * ((card?.offsetWidth ?? 300) + 31), behavior: "smooth" });
+    el.scrollBy({
+      left: dir * ((card?.offsetWidth ?? 300) + 31),
+      behavior: "smooth",
+    });
   };
 
   return (
-    <section className="relative overflow-hidden py-16 lg:pt-[79px] lg:pb-[169px]">
+    <section className="relative overflow-hidden py-16 lg:pt-19.75 lg:pb-42.25">
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute top-[314px] left-[-300px] size-[600px] rounded-full bg-brand opacity-15 blur-[200px]" />
-        <div className="absolute top-0 right-[-300px] size-[600px] rounded-full bg-brand opacity-15 blur-[200px]" />
+        <div className="absolute top-78.5 left-75 size-150 rounded-full bg-brand opacity-15 blur-[200px]" />
+        <div className="absolute top-0 right-75 size-150 rounded-full bg-brand opacity-15 blur-[200px]" />
       </div>
 
-      <div className="container-x relative flex flex-col items-center gap-12 lg:gap-[60px]">
+      <div className="container-x relative flex flex-col items-center gap-12 lg:gap-15">
         <SectionHeading
           tag="Key Features"
           title={
@@ -72,13 +75,15 @@ export function KeyFeatures() {
             </>
           }
         >
-          From API integration to drip-feed control, every feature in our SMM panel is built to give
-          <br className="hidden md:block" /> resellers, creators, and agencies full control over how their orders run.
+          From API integration to drip-feed control, every feature in our SMM
+          panel is built to give
+          <br className="hidden md:block" /> resellers, creators, and agencies
+          full control over how their orders run.
         </SectionHeading>
 
         <div
           ref={track}
-          className="-mx-5 flex w-[calc(100%+40px)] snap-x snap-mandatory gap-[31px] overflow-x-auto px-5 pb-2 [scrollbar-width:none] lg:mx-0 lg:w-full lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden"
+          className="-mx-5 flex w-[calc(100%+40px)] snap-x snap-mandatory gap-7.75 overflow-x-auto px-5 pb-2 scrollbar-none lg:mx-0 lg:w-full lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden"
         >
           {FEATURES.map((f, i) => (
             <motion.article
@@ -87,13 +92,19 @@ export function KeyFeatures() {
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: i * 0.06 }}
+              transition={{
+                duration: 0.5,
+                ease: [0.22, 1, 0.36, 1],
+                delay: i * 0.06,
+              }}
               whileHover={{ y: -4 }}
-              className="group relative w-[85%] max-w-[446px] shrink-0 snap-center rounded-[20px] border-4 border-line bg-ink p-8 shadow-[0_4px_4px_rgba(0,0,0,0.25)] transition-[border-color,box-shadow] duration-300 hover:border-brand/80 hover:shadow-[0_24px_60px_-20px_rgba(255,138,61,0.45)] sm:w-[60%] lg:w-auto lg:flex-1"
+              className="group relative w-[85%] max-w-111.5 shrink-0 snap-center rounded-[20px] border-4 border-line bg-ink p-8 shadow-[0_4px_4px_rgba(0,0,0,0.25)] transition-[border-color,box-shadow] duration-300 hover:border-brand/80 hover:shadow-[0_24px_60px_-20px_rgba(255,138,61,0.45)] sm:w-[60%] lg:w-auto lg:flex-1"
             >
               <div className="flex flex-col gap-8">
-                <div className="relative flex size-20 items-center justify-center overflow-hidden rounded-[16px] border-4 border-line bg-ink shadow-[inset_16px_12px_9px_2px_rgba(255,255,255,0.1)]">
-                  <img                     loading="lazy" src={`/img/features/${f.icon.src}.webp`}
+                <div className="relative flex size-20 items-center justify-center overflow-hidden rounded-2xl border-4 border-line bg-ink shadow-[inset_16px_12px_9px_2px_rgba(255,255,255,0.1)]">
+                  <img
+                    loading="lazy"
+                    src={`/img/features/${f.icon.src}.webp`}
                     alt=""
                     width={f.icon.w}
                     height={f.icon.h}
@@ -102,8 +113,12 @@ export function KeyFeatures() {
                   />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <h3 className="text-[20px] leading-[1.5] font-semibold text-brand">{f.title}</h3>
-                  <p className="text-[14px] leading-[1.5] font-medium text-body">{f.body}</p>
+                  <h3 className="text-[20px] leading-normal font-semibold text-brand">
+                    {f.title}
+                  </h3>
+                  <p className="text-[14px] leading-normal font-medium text-body">
+                    {f.body}
+                  </p>
                 </div>
               </div>
             </motion.article>
@@ -115,25 +130,41 @@ export function KeyFeatures() {
             type="button"
             aria-label="Previous feature"
             onClick={() => go(-1)}
-            className="flex size-[14px] items-center justify-center transition-transform hover:-translate-x-0.5 disabled:opacity-40"
+            className="flex size-3.5 items-center justify-center transition-transform hover:-translate-x-0.5 disabled:opacity-40"
             disabled={scrollable && progress <= 0.01}
           >
-            <img  loading="lazy" src="/img/icons/chev-left.svg" alt="" width={14} height={14} />
+            <img
+              loading="lazy"
+              src="/img/icons/chev-left.svg"
+              alt=""
+              width={14}
+              height={14}
+            />
           </button>
-          <div className="relative h-1 w-[30px] overflow-hidden rounded-full bg-brand/25">
+          <div className="relative h-1 w-7.5 overflow-hidden rounded-full bg-brand/25">
             <motion.span
               className="absolute inset-y-0 left-0 rounded-full bg-brand"
-              animate={{ width: scrollable ? `${Math.max(progress, 0.15) * 100}%` : "100%" }}
+              animate={{
+                width: scrollable
+                  ? `${Math.max(progress, 0.15) * 100}%`
+                  : "100%",
+              }}
             />
           </div>
           <button
             type="button"
             aria-label="Next feature"
             onClick={() => go(1)}
-            className="flex size-[14px] items-center justify-center transition-transform hover:translate-x-0.5 disabled:opacity-40"
+            className="flex size-3.5 items-center justify-center transition-transform hover:translate-x-0.5 disabled:opacity-40"
             disabled={scrollable && progress >= 0.99}
           >
-            <img  loading="lazy" src="/img/icons/chev-right.svg" alt="" width={14} height={14} />
+            <img
+              loading="lazy"
+              src="/img/icons/chev-right.svg"
+              alt=""
+              width={14}
+              height={14}
+            />
           </button>
         </Reveal>
       </div>
@@ -143,7 +174,13 @@ export function KeyFeatures() {
 
 /* ───────── KeyPower ───────── */
 
-type Item = { title: string; body: string; icon: string; ext: "svg" | "webp"; box: [number, number, number, number] };
+type Item = {
+  title: string;
+  body: string;
+  icon: string;
+  ext: "svg" | "webp";
+  box: [number, number, number, number];
+};
 
 const POWER_ITEMS: Item[] = [
   {
@@ -220,26 +257,31 @@ export function KeyPower() {
   return (
     <section className="relative overflow-hidden py-16 lg:pt-[34.5px] lg:pb-[34.5px]">
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <img           loading="lazy" src="/img/keypower/bg.webp"
+        <img
+          loading="lazy"
+          src="/img/keypower/bg.webp"
           alt=""
-          className="absolute top-[-200px] left-[calc(50%-1160px)] h-[1870px] w-[2320px] max-w-none"
+          className="absolute top-50 left-[calc(50%-1160px)] h-[1870px] w-[2320px] max-w-none"
         />
       </div>
 
-      <div className="container-x relative flex flex-col items-center gap-12 lg:gap-[60px]">
+      <div className="container-x relative flex flex-col items-center gap-12 lg:gap-15">
         <SectionHeading
           tag="The key Power"
           title={
             <>
-              Advantages of Using <span className="text-brand">Our Top SMM Panels Services</span>
+              Advantages of Using{" "}
+              <span className="text-brand">Our Top SMM Panels Services</span>
             </>
           }
         >
-          Every order you place on our premium SMM panel comes backed by quality delivery, competitive pricing, and
-          <br className="hidden md:block" /> support that keeps your campaigns running without interruption.
+          Every order you place on our premium SMM panel comes backed by quality
+          delivery, competitive pricing, and
+          <br className="hidden md:block" /> support that keeps your campaigns
+          running without interruption.
         </SectionHeading>
 
-        <div className="grid w-full grid-cols-1 gap-[30px] md:grid-cols-2 lg:grid-cols-3 lg:gap-x-[31px]">
+        <div className="grid w-full grid-cols-1 gap-7.5 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-7.75">
           {POWER_ITEMS.map((it, i) => {
             const b = i % 2 === 1;
             return (
@@ -248,31 +290,47 @@ export function KeyPower() {
                 initial={{ opacity: 0, y: 16, scale: 0.96 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: (i % 3) * 0.05 }}
-                className="gborder group relative rounded-[20px] p-8 transition-shadow duration-500 hover:shadow-[0_30px_60px_-25px_rgba(255,138,61,0.6)] lg:min-h-[370px]"
+                transition={{
+                  duration: 0.5,
+                  ease: [0.22, 1, 0.36, 1],
+                  delay: (i % 3) * 0.05,
+                }}
+                className="gborder group relative rounded-[20px] p-8 transition-shadow duration-500 hover:shadow-[0_30px_60px_-25px_rgba(255,138,61,0.6)] lg:min-h-92.5"
                 style={{
                   ["--gb-fill" as string]: b ? FILL_B : FILL_A,
                   ["--gb" as string]: b ? EDGE_B : EDGE_A,
                 }}
               >
                 <div className="flex flex-col gap-8">
-                  <div className="relative size-20 rounded-[12px] bg-white/[0.04] backdrop-blur-md transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-[-4deg]">
+                  <div className="relative size-20 rounded-xl bg-white/4 backdrop-blur-md transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-[-4deg]">
                     <span
                       aria-hidden
-                      className="absolute inset-0 rounded-[12px] p-px opacity-50 [mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)]"
-                      style={{ background: "linear-gradient(135deg, #ff8a3d, #000 50%, #ff8a3d)" }}
+                      className="absolute inset-0 rounded-xl p-px opacity-50 [mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)]"
+                      style={{
+                        background:
+                          "linear-gradient(135deg, #ff8a3d, #000 50%, #ff8a3d)",
+                      }}
                     />
-                    <img                       loading="lazy" src={`/img/keypower/${it.icon}.${it.ext}`}
+                    <img
+                      loading="lazy"
+                      src={`/img/keypower/${it.icon}.${it.ext}`}
                       alt=""
                       className="absolute max-w-none transition-transform duration-500 group-hover:scale-110"
-                      style={{ left: it.box[0], top: it.box[1], width: it.box[2], height: it.box[3] }}
+                      style={{
+                        left: it.box[0],
+                        top: it.box[1],
+                        width: it.box[2],
+                        height: it.box[3],
+                      }}
                     />
                   </div>
                   <div className="flex flex-col gap-2">
-                    <h3 className="text-[20px] leading-[1.5] font-semibold whitespace-pre-wrap text-brand">
+                    <h3 className="text-[20px] leading-normal font-semibold whitespace-pre-wrap text-brand">
                       {it.title}
                     </h3>
-                    <p className="text-[14px] leading-[1.5] font-medium text-body">{it.body}</p>
+                    <p className="text-[14px] leading-normal font-medium text-body">
+                      {it.body}
+                    </p>
                   </div>
                 </div>
               </motion.article>
@@ -323,29 +381,32 @@ const BENEFIT_ITEMS: QA[] = [
 export function Benefit() {
   return (
     <section className="relative overflow-hidden py-16 lg:pt-[173.5px] lg:pb-[173.5px]">
-      <motion.img loading="lazy"
+      <motion.img
+        loading="lazy"
         src="/img/benefit/waves.svg"
         alt=""
         aria-hidden
-        className="pointer-events-none absolute top-0 left-[calc(50%-1496px)] h-[1411px] w-[2993px] max-w-none"
+        className="pointer-events-none absolute top-0 left-[calc(50%-1496px)] h-352.75 w-[2993px] max-w-none"
       />
 
-      <div className="container-x relative flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between lg:gap-[30px]">
-        <div className="flex flex-col items-center gap-8 lg:w-[520px] lg:items-start">
+      <div className="container-x relative flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between lg:gap-7.5">
+        <div className="flex flex-col items-center gap-8 lg:w-130 lg:items-start">
           <SectionHeading
             align="left"
             maxW="max-w-[520px]"
             tag="Who can benefit"
             title={
               <span className="capitalize">
-                <span className="text-brand">Who Can Benefit</span> from <br className="hidden lg:block" />
+                <span className="text-brand">Who Can Benefit</span> from{" "}
+                <br className="hidden lg:block" />
                 Our SMM Services?
               </span>
             }
           >
-            <p className="lg:max-w-[357px]">
-              From solo creators to large agencies, our panel serves anyone who needs faster, more reliable social
-              media growth at a price that makes sense for their budget.
+            <p className="lg:max-w-89.25">
+              From solo creators to large agencies, our panel serves anyone who
+              needs faster, more reliable social media growth at a price that
+              makes sense for their budget.
             </p>
           </SectionHeading>
           <Reveal delay={0.1}>
@@ -356,7 +417,7 @@ export function Benefit() {
           </Reveal>
         </div>
 
-        <div className="w-full lg:max-w-[685px]">
+        <div className="w-full lg:max-w-171.25">
           <Accordion items={BENEFIT_ITEMS} />
         </div>
       </div>
@@ -389,15 +450,17 @@ const u = (n: number) => `calc(var(--u) * ${n})`;
 export function WhyChoose() {
   return (
     <section className="relative overflow-hidden py-16 lg:py-20">
-      <img         loading="lazy" src="/img/why/bg.webp"
+      <img
+        loading="lazy"
+        src="/img/why/bg.webp"
         alt=""
         aria-hidden
         className="pointer-events-none absolute inset-0 size-full object-cover"
       />
-      <div className="container-x relative flex flex-col items-center gap-12 lg:gap-[60px]">
+      <div className="container-x relative flex flex-col items-center gap-12 lg:gap-15">
         <SectionHeading tag="Why Choose Us" title="Why Users Choose Us?" />
 
-        <div className="grid w-full grid-cols-1 gap-[30px] md:grid-cols-3">
+        <div className="grid w-full grid-cols-1 gap-7.5 md:grid-cols-3">
           {CARDS.map((c, i) => (
             <motion.a
               key={c.name}
@@ -406,38 +469,68 @@ export function WhyChoose() {
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: i * 0.06 }}
+              transition={{
+                duration: 0.5,
+                ease: [0.22, 1, 0.36, 1],
+                delay: i * 0.06,
+              }}
               whileHover={{ y: -4 }}
-              className="gborder group relative mx-auto block aspect-[447/245] w-full max-w-[447px] overflow-hidden rounded-[20px] backdrop-blur-[2px] [container-type:inline-size] [--u:calc(100cqw/447)]"
+              className="gborder group relative mx-auto block aspect-447/245 w-full max-w-111.75 overflow-hidden rounded-[20px] backdrop-blur-[2px] @container [--u:calc(100cqw/447)]"
               style={{
-                ["--gb-fill" as string]: "linear-gradient(rgba(255,255,255,0.02), rgba(255,255,255,0.02))",
-                ["--gb" as string]: "linear-gradient(135deg, #fdf5a6, rgba(255,138,61,0) 50%, #ff8a3d)",
+                ["--gb-fill" as string]:
+                  "linear-gradient(rgba(255,255,255,0.02), rgba(255,255,255,0.02))",
+                ["--gb" as string]:
+                  "linear-gradient(135deg, #fdf5a6, rgba(255,138,61,0) 50%, #ff8a3d)",
               }}
             >
               <span
                 aria-hidden
-                className="absolute inset-0 bg-[url(/img/ui/noise.webp)] bg-[length:200px_200px] opacity-[0.06] mix-blend-plus-lighter"
+                className="absolute inset-0 bg-[url(/img/ui/noise.webp)] bg-size-[200px_200px] opacity-[0.06] mix-blend-plus-lighter"
               />
-              <img                 loading="lazy" src={`/img/why/${c.streak.src}.webp`}
+              <img
+                loading="lazy"
+                src={`/img/why/${c.streak.src}.webp`}
                 alt=""
                 aria-hidden
                 className="absolute max-w-none transition-transform duration-700 group-hover:translate-x-3"
-                style={{ left: u(c.streak.x), top: u(c.streak.y), width: u(c.streak.w), height: u(c.streak.h) }}
+                style={{
+                  left: u(c.streak.x),
+                  top: u(c.streak.y),
+                  width: u(c.streak.w),
+                  height: u(c.streak.h),
+                }}
               />
-              <img                 loading="lazy" src={`/img/why/${c.logo.src}.svg`}
+              <img
+                loading="lazy"
+                src={`/img/why/${c.logo.src}.svg`}
                 alt={c.name}
                 className="absolute transition-transform duration-500 group-hover:scale-105"
-                style={{ left: u(c.logo.x), top: u(c.logo.y), width: u(c.logo.w), height: u(c.logo.h) }}
+                style={{
+                  left: u(c.logo.x),
+                  top: u(c.logo.y),
+                  width: u(c.logo.w),
+                  height: u(c.logo.h),
+                }}
               />
-              <motion.img loading="lazy"
+              <motion.img
+                loading="lazy"
                 src="/img/why/stars.svg"
                 alt="5 out of 5 stars"
                 className="absolute"
-                style={{ left: u(135.5), top: u(148), width: u(176), height: u(32) }}
+                style={{
+                  left: u(135.5),
+                  top: u(148),
+                  width: u(176),
+                  height: u(32),
+                }}
                 initial={{ clipPath: "inset(0 100% 0 0)" }}
                 whileInView={{ clipPath: "inset(0 0% 0 0)" }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.2 + i * 0.15, ease: "easeOut" }}
+                transition={{
+                  duration: 0.5,
+                  delay: 0.2 + i * 0.15,
+                  ease: "easeOut",
+                }}
               />
             </motion.a>
           ))}

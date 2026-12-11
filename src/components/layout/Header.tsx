@@ -34,7 +34,10 @@ export default function Header() {
       }`}
     >
       <div className="container-x flex h-[72px] items-center justify-between lg:h-[88px]">
-        <a href="#" className="font-inter text-[22px] font-extrabold text-white lg:text-[24px]">
+        <a
+          href="#"
+          className="font-inter text-[22px] font-extrabold text-white lg:text-[24px]"
+        >
           Inforisen
         </a>
 
@@ -44,7 +47,7 @@ export default function Header() {
               key={item}
               href="#"
               onClick={() => setActive(item)}
-              className="group relative text-[14px] leading-[1.5] text-snow transition-colors hover:text-brand"
+              className="group relative text-[14px] leading-normal text-snow transition-colors hover:text-brand"
             >
               {item}
               <span
@@ -65,13 +68,12 @@ export default function Header() {
             Sign Up
           </a>
 
-          {/* Theme toggle (visual, matches the design) */}
           <button
             type="button"
             aria-label="Toggle theme"
             aria-pressed={dark}
             onClick={() => setDark((d) => !d)}
-            className="relative h-8 w-[62px] shrink-0 overflow-hidden rounded-full bg-snow"
+            className="relative h-8 w-15.5 shrink-0 overflow-hidden rounded-full bg-snow"
           >
             <img
               src="/img/header/toggle-bg.webp"
@@ -79,12 +81,16 @@ export default function Header() {
               className="absolute top-[-136%] left-0 h-[347%] w-full max-w-none rotate-180 -scale-y-100"
             />
             <motion.span
-              className="absolute top-[2px] size-7"
+              className="absolute top-0.5 size-7"
               animate={{ left: dark ? 32 : 2 }}
               transition={{ type: "spring", stiffness: 500, damping: 30 }}
             >
               <span className="absolute inset-[-17.12%_-34.25%_-51.37%_-34.25%]">
-                <img src="/img/header/toggle-knob.webp" alt="" className="block size-full max-w-none" />
+                <img
+                  src="/img/header/toggle-knob.webp"
+                  alt=""
+                  className="block size-full max-w-none"
+                />
               </span>
             </motion.span>
           </button>
@@ -124,7 +130,10 @@ export default function Header() {
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden bg-black/95 backdrop-blur-xl lg:hidden"
           >
-            <nav className="container-x flex flex-col gap-1 pt-6" aria-label="Mobile">
+            <nav
+              className="container-x flex flex-col gap-1 pt-6"
+              aria-label="Mobile"
+            >
               {NAV.map((item, i) => (
                 <motion.a
                   key={item}

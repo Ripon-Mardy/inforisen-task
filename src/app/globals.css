@@ -17,8 +17,12 @@
 }
 
 @keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 html {
@@ -35,20 +39,32 @@ body {
   overflow-x: clip;
 }
 
-::selection { background: var(--color-brand); color: #fff; }
+::selection {
+  background: var(--color-brand);
+  color: #fff;
+}
 
-/* Shared container: 1400px content width, fluid gutters below that */
 @utility container-x {
   width: 100%;
   max-width: calc(1400px + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
-:root { --gutter: 16px; }
-@media (width >= 640px) { :root { --gutter: 24px; } }
-@media (width >= 1024px) { :root { --gutter: 32px; } }
+:root {
+  --gutter: 16px;
+}
+@media (width >= 640px) {
+  :root {
+    --gutter: 24px;
+  }
+}
+@media (width >= 1024px) {
+  :root {
+    --gutter: 32px;
+  }
+}
 
-/* Orange primary button skin from the design */
+/* Orange primary button  */
 @utility btn-primary {
   position: relative;
   isolation: isolate;
@@ -65,15 +81,21 @@ body {
   font-size: 16px;
   line-height: 1.5;
   white-space: nowrap;
-  background-image: url("/img/ui/noise.webp"), linear-gradient(to bottom, #ff8a3d, #fe6511);
-  background-size: 307px 307px, 100% 100%;
+  background-image:
+    url("/img/ui/noise.webp"), linear-gradient(to bottom, #ff8a3d, #fe6511);
+  background-size:
+    307px 307px,
+    100% 100%;
   background-blend-mode: plus-lighter, normal;
   box-shadow:
     inset 0 1px 16px 0 #ffeddb,
     inset 0 1px 4px 0 #ffeddb,
     0 24.7px 16px rgba(255, 138, 61, 0.2),
     0 4px 2px rgba(255, 138, 61, 0.16);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
   &:hover {
     transform: translateY(-2px);
     filter: brightness(1.06);
@@ -83,7 +105,9 @@ body {
       0 30px 30px rgba(255, 138, 61, 0.35),
       0 6px 4px rgba(255, 138, 61, 0.2);
   }
-  &:active { transform: translateY(0) scale(0.98); }
+  &:active {
+    transform: translateY(0) scale(0.98);
+  }
 }
 
 @utility btn-ghost {
@@ -101,7 +125,10 @@ body {
   line-height: 1.5;
   white-space: nowrap;
   background: rgba(255, 255, 255, 0.02);
-  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
   &:hover {
     background: rgba(255, 138, 61, 0.12);
     border-color: var(--color-brand);
@@ -124,7 +151,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -132,8 +161,6 @@ body {
   }
 }
 
-/* Gradient border helper (works with translucent fills):
-   set --gb-fill (inner background) and --gb (border gradient). Element must be positioned. */
 @utility gborder {
   background: var(--gb-fill, #231f20);
   &::after {
@@ -143,10 +170,17 @@ body {
     z-index: 1;
     border-radius: inherit;
     padding: 1px;
-    background: var(--gb, linear-gradient(135deg, rgba(253, 245, 166, 0.7), rgba(255, 138, 61, 0.7)));
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    background: var(
+      --gb,
+      linear-gradient(135deg, rgba(253, 245, 166, 0.7), rgba(255, 138, 61, 0.7))
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
     pointer-events: none;
   }
 }
@@ -166,9 +200,15 @@ body {
   white-space: nowrap;
   border: 1px solid transparent;
   background:
-    linear-gradient(var(--btn-fill, #231f20), var(--btn-fill, #231f20)) padding-box,
-    linear-gradient(135deg, rgba(253, 245, 166, 0.7), rgba(255, 138, 61, 0.7)) border-box;
-  transition: color 0.25s ease, background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    linear-gradient(var(--btn-fill, #231f20), var(--btn-fill, #231f20))
+      padding-box,
+    linear-gradient(135deg, rgba(253, 245, 166, 0.7), rgba(255, 138, 61, 0.7))
+      border-box;
+  transition:
+    color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
   &:hover {
     color: #fff;
     transform: translateY(-2px);
