@@ -1,30 +1,14 @@
 "use client";
 
 import { motion } from "motion/react";
-import SectionHeading from "./SectionHeading";
-import { Reveal } from "./motion";
+import SectionHeading from "@/components/sections/SectionHeading";
+import Rays from "@/components/sections/Rays";
+import SignUpFree from "@/components/sections/SignUpFree";
+import { Reveal } from "@/components/sections/motion";
+
+/* ───────── Story ───────── */
 
 const u = (n: number) => `calc(var(--u) * ${n})`;
-
-export function Rays() {
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden bg-black">
-      <img         loading="lazy" src="/img/story/rays.webp"
-        alt=""
-        className="absolute top-[-572px] left-[calc(50%-1017px)] h-[1341px] w-[2034px] max-w-none"
-      />
-    </div>
-  );
-}
-
-export function SignUpFree() {
-  return (
-    <a href="#" className="btn-primary">
-      <img  loading="lazy" src="/img/icons/lock.svg" alt="" width={16} height={16} />
-      Sign Up for Free
-    </a>
-  );
-}
 
 const RINGS = [
   { s: 580, o: 0, fill: "rgba(255,138,61,0.04)" },
@@ -32,7 +16,7 @@ const RINGS = [
   { s: 380, o: 100, fill: "rgba(255,138,61,0.07)" },
 ];
 
-export default function Story() {
+export function Story() {
   return (
     <section className="relative overflow-hidden py-16 lg:py-[62px]">
       <Rays />
@@ -75,36 +59,29 @@ export default function Story() {
                 key={r.s}
                 className="absolute rounded-full border-[0.5px] border-brand-deep"
                 style={{ left: u(r.o), top: u(r.o), width: u(r.s), height: u(r.s), background: r.fill }}
-                initial={{ opacity: 0, scale: 0.6 }}
+                initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.3 - i * 0.1 }}
-              >
-                <motion.span
-                  className="absolute inset-0 rounded-full border border-brand/40"
-                  animate={{ scale: [1, 1.06, 1], opacity: [0.6, 0, 0.6] }}
-                  transition={{ duration: 3.5, repeat: Infinity, delay: i * 0.6, ease: "easeOut" }}
-                />
-              </motion.span>
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.12 - i * 0.1 }}
+              />
             ))}
             <motion.div
               className="absolute rounded-full border-[0.5px] border-brand-deep bg-white"
               style={{ left: u(150), top: u(150), width: u(280), height: u(280) }}
-              initial={{ opacity: 0, scale: 0.4 }}
+              initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ type: "spring", stiffness: 120, damping: 14, delay: 0.4 }}
+              transition={{ type: "spring", stiffness: 120, damping: 14, delay: 0.16 }}
             />
             <motion.img loading="lazy"
               src="/img/story/bitcoin.svg"
               alt="Bitcoin accepted"
               className="absolute"
               style={{ left: u(116), top: u(115.6), width: u(348), height: u(348) }}
-              initial={{ opacity: 0, rotateY: 180, scale: 0.5 }}
-              whileInView={{ opacity: 1, rotateY: 0, scale: 1 }}
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.5 }}
-              whileHover={{ rotateY: 360, transition: { duration: 1 } }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
             />
             <motion.img loading="lazy"
               src="/img/story/arrow1.svg"
@@ -112,8 +89,6 @@ export default function Story() {
               aria-hidden
               className="absolute"
               style={{ left: u(498), top: u(30.35), width: u(96), height: u(47), rotate: -165 }}
-              animate={{ x: [0, 6, 0], y: [0, -6, 0] }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
             />
             <motion.img loading="lazy"
               src="/img/story/arrow2.svg"
@@ -121,11 +96,62 @@ export default function Story() {
               aria-hidden
               className="absolute"
               style={{ left: u(6.4), top: u(491.5), width: u(86.6), height: u(59.5) }}
-              animate={{ x: [0, -6, 0], y: [0, 6, 0] }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
             />
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/* ───────── Affiliate ───────── */
+
+export function Affiliate() {
+  return (
+    <section className="relative overflow-hidden py-16 lg:py-11">
+      <Rays />
+      <div className="container-x relative flex flex-col items-center gap-12 lg:flex-row lg:justify-between lg:gap-10">
+        <div className="flex w-full max-w-[520px] flex-col items-center gap-8 lg:items-start">
+          <SectionHeading
+            align="left"
+            maxW="max-w-[534px]"
+            tag="Affiliate & Child Panel"
+            title={
+              <span className="capitalize text-brand">
+                <span className="text-snow">Want to Earn Money with</span> Affiliate{" "}
+                <br className="hidden lg:block" />& Child Panel in Bangladesh?
+              </span>
+            }
+          >
+            <div className="flex flex-col gap-2 lg:max-w-[520px]">
+              <p>
+                If you&apos;re interested in partnering with us and starting to earn through our Affiliate or Child
+                Panel program, this is the perfect opportunity for you. We provide high profit margins, a private
+                child panel setup, and a super easy earning system — even if you have no technical skills.
+              </p>
+              <p>Contact Us Now &amp; Start Earning Instantly (Limited Offer).</p>
+            </div>
+          </SectionHeading>
+          <Reveal delay={0.15}>
+            <SignUpFree />
+          </Reveal>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="w-full max-w-[557px]"
+        >
+          <motion.img loading="lazy"
+            src="/img/affiliate/illustration.webp"
+            alt="Smiling partner giving two thumbs up beside a control panel and network icons"
+            className="block h-auto w-full"
+            width={557}
+            height={586}
+          />
+        </motion.div>
       </div>
     </section>
   );

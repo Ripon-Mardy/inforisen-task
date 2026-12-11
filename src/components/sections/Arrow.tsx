@@ -1,7 +1,10 @@
-/** Arrow-up-right icon used on most CTAs (nudges on hover when inside a `.group`). */
 export default function Arrow({ orange = false }: { orange?: boolean }) {
   return (
-    <img       loading="lazy" src={orange ? "/img/icons/arrow-orange.svg" : "/img/icons/arrow-up-right.svg"}
+    <img
+      loading="lazy"
+      src={
+        orange ? "/img/icons/arrow-orange.svg" : "/img/icons/arrow-up-right.svg"
+      }
       alt=""
       width={16}
       height={16}

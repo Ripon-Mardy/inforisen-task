@@ -15,18 +15,15 @@ const ease = [0.22, 1, 0.36, 1] as const;
 type RevealProps = HTMLMotionProps<"div"> & {
   delay?: number;
   y?: number;
-  x?: number;
-  scale?: number;
 };
 
-/** Fades + slides content in once it scrolls into view. */
-export function Reveal({ delay = 0, y = 32, x = 0, scale = 1, children, ...rest }: RevealProps) {
+export function Reveal({ delay = 0, y = 16, children, ...rest }: RevealProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y, x, scale }}
-      whileInView={{ opacity: 1, y: 0, x: 0, scale: 1 }}
-      viewport={{ once: true, margin: "0px 0px -80px 0px" }}
-      transition={{ duration: 0.8, ease, delay }}
+      initial={{ opacity: 0, y: Math.min(y, 16) }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "0px 0px -60px 0px" }}
+      transition={{ duration: 0.5, ease, delay: Math.min(delay, 0.15) }}
       {...rest}
     >
       {children}
@@ -34,10 +31,9 @@ export function Reveal({ delay = 0, y = 32, x = 0, scale = 1, children, ...rest 
   );
 }
 
-/** Parent for staggered children (use with <StaggerItem />). */
 export function Stagger({
   children,
-  gap = 0.1,
+  gap = 0.06,
   delay = 0,
   ...rest
 }: HTMLMotionProps<"div"> & { gap?: number; delay?: number }) {
@@ -46,20 +42,9 @@ export function Stagger({
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, margin: "0px 0px -80px 0px" }}
-      variants={{ hidden: {}, show: { transition: { staggerChildren: gap, delayChildren: delay } } }}
-      {...rest}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-export function StaggerItem({ children, y = 28, ...rest }: HTMLMotionProps<"div"> & { y?: number }) {
-  return (
-    <motion.div
       variants={{
-        hidden: { opacity: 0, y },
-        show: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
+        hidden: {},
+        show: { transition: { staggerChildren: gap, delayChildren: delay } },
       }}
       {...rest}
     >
@@ -68,8 +53,31 @@ export function StaggerItem({ children, y = 28, ...rest }: HTMLMotionProps<"div"
   );
 }
 
-/** Counts up to a formatted number ("13,90,199" keeps its own grouping style). */
-export function CountUp({ value, duration = 2 }: { value: string; duration?: number }) {
+export function StaggerItem({
+  children,
+  y = 14,
+  ...rest
+}: HTMLMotionProps<"div"> & { y?: number }) {
+  return (
+    <motion.div
+      variants={{
+        hidden: { opacity: 0, y },
+        show: { opacity: 1, y: 0, transition: { duration: 0.45, ease } },
+      }}
+      {...rest}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function CountUp({
+  value,
+  duration = 1.4,
+}: {
+  value: string;
+  duration?: number;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
   const target = Number(value.replace(/[^0-9.]/g, ""));

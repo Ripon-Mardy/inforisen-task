@@ -1,7 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
+import { motion } from "motion/react";
 
 const SOCIAL = ["Facebook", "Instagram", "LinkedIn", "X (Twitter)", "Threads", "Telegram"];
 
@@ -36,19 +35,13 @@ const linkCls =
   "w-fit text-[16px] leading-[1.5] text-body transition-[color,transform] duration-300 hover:translate-x-1 hover:text-brand";
 
 export default function Footer() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
-  const bigY = useTransform(scrollYProgress, [0.4, 1], [120, 0]);
-  const bigOpacity = useTransform(scrollYProgress, [0.4, 1], [0, 1]);
-  const flareScale = useTransform(scrollYProgress, [0, 1], [0.85, 1]);
-
   return (
-    <footer ref={ref} className="relative mt-24 overflow-hidden pt-20 lg:mt-[150px] lg:pt-[120px]">
+    <footer className="relative mt-24 overflow-hidden pt-20 lg:mt-[150px] lg:pt-[120px]">
       <motion.img loading="lazy"
         src="/img/footer/flare.webp"
         alt=""
         aria-hidden
-        style={{ scale: flareScale, x: "-50%" }}
+        style={{ x: "-50%" }}
         className="pointer-events-none absolute top-0 left-1/2 h-full w-[1920px] max-w-none origin-bottom object-cover"
       />
 
@@ -142,7 +135,11 @@ export default function Footer() {
           src="/img/footer/big.svg"
           alt=""
           aria-hidden
-          style={{ y: bigY, opacity: bigOpacity, x: "-50%" }}
+          style={{ x: "-50%" }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
           className="absolute top-0 left-1/2 w-[86%] max-w-[1111px]"
         />
         <div className="absolute inset-x-0 bottom-0 flex h-[66%] flex-col">

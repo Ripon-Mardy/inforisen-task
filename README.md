@@ -43,3 +43,4 @@ public/img/       optimised assets exported from the Figma file
 ## Deploy
 
 Push to GitHub and import the repository on [vercel.com/new](https://vercel.com/new). No environment variables are needed.
+# inforisen-task

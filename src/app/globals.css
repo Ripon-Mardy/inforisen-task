@@ -14,27 +14,11 @@
   --font-display: "Poetsen One", "Inter Variable", sans-serif;
 
   --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-twinkle: twinkle 3.2s ease-in-out infinite;
-  --animate-spin-slow: spin 40s linear infinite;
-  --animate-sparkle: sparkle 2.6s ease-in-out infinite;
 }
 
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
-}
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-@keyframes sparkle {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.55; transform: scale(0.75); }
-}
-@keyframes twinkle {
-  0%, 100% { opacity: 0.25; transform: scale(0.8) rotate(0deg); }
-  50% { opacity: 0.6; transform: scale(1.1) rotate(20deg); }
 }
 
 html {
@@ -53,14 +37,16 @@ body {
 
 ::selection { background: var(--color-brand); color: #fff; }
 
-/* Shared container: 1400px content inside 1920 artboard (260px gutters) */
+/* Shared container: 1400px content width, fluid gutters below that */
 @utility container-x {
   width: 100%;
-  max-width: 1440px;
+  max-width: calc(1400px + 2 * var(--gutter));
   margin-inline: auto;
-  padding-inline: 20px;
-  @media (width >= 768px) { padding-inline: 32px; }
+  padding-inline: var(--gutter);
 }
+:root { --gutter: 16px; }
+@media (width >= 640px) { :root { --gutter: 24px; } }
+@media (width >= 1024px) { :root { --gutter: 32px; } }
 
 /* Orange primary button skin from the design */
 @utility btn-primary {

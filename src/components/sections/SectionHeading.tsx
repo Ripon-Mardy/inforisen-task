@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Reveal } from "./motion";
+import { Reveal } from "@/components/sections/motion";
 
 /** The sparkle row + tag + mono heading + body copy pattern used across sections. */
 export default function SectionHeading({
@@ -55,7 +55,7 @@ export function Sparkles() {
           alt=""
           width={it.s}
           height={it.s}
-          className="animate-sparkle"
+          className=""
           style={{ animationDelay: `${Math.abs(2 - i) * 0.35}s` }}
         />
       ))}
