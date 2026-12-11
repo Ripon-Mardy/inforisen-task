@@ -1,7 +1,5 @@
 "use client";
 
-import Image from "next/image";
-
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import SectionHeading, { GlowLine } from "@/components/sections/SectionHeading";

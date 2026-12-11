@@ -1,7 +1,5 @@
 "use client";
 
-import Image from "next/image";
-
 import { motion } from "motion/react";
 import SectionHeading from "@/components/sections/SectionHeading";
 import Rays from "@/components/sections/Rays";

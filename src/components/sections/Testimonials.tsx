@@ -288,6 +288,8 @@ export function Countries() {
               src="/img/countries/connector.svg"
               alt=""
               aria-hidden
+              width={518}
+              height={808}
               className="size-full"
             />
             {DOT_Y.map((y, i) => (
