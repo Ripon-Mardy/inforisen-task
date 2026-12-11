@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { Reveal } from "@/components/sections/motion";
 
-/** The sparkle row + tag + mono heading + body copy pattern used across sections. */
 export default function SectionHeading({
   tag,
   title,
@@ -20,19 +19,29 @@ export default function SectionHeading({
   align?: "center" | "left";
 }) {
   const left = align === "left";
-  const items = left ? "items-center text-center lg:items-start lg:text-left" : "items-center text-center";
+  const items = left
+    ? "items-center text-center lg:items-start lg:text-left"
+    : "items-center text-center";
   return (
-    <Reveal className={`flex w-full flex-col gap-2 ${items} ${left ? "" : "mx-auto"} ${maxW} ${className}`}>
-      <div className={`flex flex-col gap-2 ${left ? "items-center lg:items-start" : "items-center"}`}>
+    <Reveal
+      className={`flex w-full flex-col gap-2 ${items} ${left ? "" : "mx-auto"} ${maxW} ${className}`}
+    >
+      <div
+        className={`flex flex-col gap-2 ${left ? "items-center lg:items-start" : "items-center"}`}
+      >
         {sparkles && <Sparkles />}
         <span className="tag">{tag}</span>
       </div>
-      <div className={`flex flex-col gap-4 ${left ? "items-center lg:items-start" : "items-center"}`}>
+      <div
+        className={`flex flex-col gap-4 ${left ? "items-center lg:items-start" : "items-center"}`}
+      >
         <h2 className="font-mono text-[22px] leading-[1.4] font-medium tracking-[-0.04em] text-snow text-balance sm:text-[28px]">
           {title}
         </h2>
         {children && (
-          <div className="max-w-[800px] text-[14px] leading-[1.5] font-medium text-body">{children}</div>
+          <div className="max-w-200 text-[14px] leading-normal font-medium text-body">
+            {children}
+          </div>
         )}
       </div>
     </Reveal>
@@ -50,7 +59,9 @@ export function Sparkles() {
   return (
     <div className="flex items-center gap-0.5" aria-hidden>
       {items.map((it, i) => (
-        <img           loading="lazy" key={i}
+        <img
+          loading="lazy"
+          key={i}
           src={`/img/sparkle/${it.f}.svg`}
           alt=""
           width={it.s}

@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { motion, type PanInfo } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import SectionHeading from "@/components/sections/SectionHeading";
@@ -24,42 +26,65 @@ const GAP = 30;
 function Card({ p, active }: { p: (typeof PEOPLE)[number]; active: boolean }) {
   return (
     <div
-      className={`flex w-[300px] shrink-0 flex-col gap-3 transition-opacity duration-500 sm:w-[420px] md:w-[340px] lg:w-[460px] xl:w-[510px] ${
+      className={`flex w-75 shrink-0 flex-col gap-3 transition-opacity duration-500 sm:w-105 md:w-85 lg:w-115 xl:w-127.5 ${
         active ? "opacity-100" : "opacity-30"
       }`}
     >
       <div className="flex flex-col">
         <div
-          className="gborder relative overflow-hidden rounded-[20px] px-6 pt-8 pb-8 sm:px-8 sm:pt-10 sm:pb-9 md:px-7 md:pt-9 md:pb-8 lg:px-10 lg:pt-12 lg:pb-10 xl:min-h-[257px]"
+          className="gborder relative overflow-hidden rounded-[20px] px-6 pt-8 pb-8 sm:px-8 sm:pt-10 sm:pb-9 md:px-7 md:pt-9 md:pb-8 lg:px-10 lg:pt-12 lg:pb-10 xl:min-h-64.25"
           style={{
-            ["--gb-fill" as string]: "linear-gradient(180deg, #1a1a1a -30%, rgba(26,26,26,0) 81%)",
-            ["--gb" as string]: "linear-gradient(135deg, #fdf5a6, rgba(255,138,61,0) 50%, #ff8a3d)",
+            ["--gb-fill" as string]:
+              "linear-gradient(180deg, #1a1a1a -30%, rgba(26,26,26,0) 81%)",
+            ["--gb" as string]:
+              "linear-gradient(135deg, #fdf5a6, rgba(255,138,61,0) 50%, #ff8a3d)",
           }}
         >
           <span
             aria-hidden
-            className="absolute inset-0 bg-[url(/img/ui/noise.webp)] bg-[length:200px_200px] opacity-20 mix-blend-plus-lighter"
+            className="absolute inset-0 bg-[url(/img/ui/noise.webp)] bg-size-[200px_200px] opacity-20 mix-blend-plus-lighter"
           />
-          <div className="relative flex w-fit gap-1 rounded-[8px] bg-[#1a1a1a] px-2.5 py-2">
+          <div className="relative flex w-fit gap-1 rounded-lg bg-[#1a1a1a] px-2.5 py-2">
             {Array.from({ length: 5 }).map((_, i) => (
-              <img  loading="lazy" key={i} src="/img/icons/star.svg" alt="" width={16} height={16} />
+              <Image
+                loading="lazy"
+                key={i}
+                src="/img/icons/star.svg"
+                alt=""
+                width={16}
+                height={16}
+              />
             ))}
             <span className="sr-only">5 out of 5 stars</span>
           </div>
-          <p className="relative mt-6 text-[14px] leading-[1.5] text-body">{QUOTE}</p>
+          <p className="relative mt-6 text-[14px] leading-normal text-body">
+            {QUOTE}
+          </p>
         </div>
-        <img  loading="lazy" src="/img/testimonial/tip.svg" alt="" aria-hidden width={38} height={23} className="ml-5 -mt-px" />
+        <Image
+          loading="lazy"
+          src="/img/testimonial/tip.svg"
+          alt=""
+          aria-hidden
+          width={38}
+          height={23}
+          className="ml-5 -mt-px"
+        />
       </div>
       <div className="flex items-center gap-3.5 pl-2">
-        <img           loading="lazy" src={`/img/testimonial/${p.avatar}.webp`}
+        <Image
+          loading="lazy"
+          src={`/img/testimonial/${p.avatar}.webp`}
           alt={p.name}
           width={70}
           height={70}
-          className="size-14 rounded-full object-cover sm:size-16 md:size-[70px]"
+          className="size-14 rounded-full object-cover sm:size-16 md:size-17.5"
         />
         <div className="flex flex-col gap-2">
-          <p className="text-[16px] leading-[1.5] font-semibold text-brand">{p.name}</p>
-          <p className="text-[14px] leading-[1.5] text-body">{p.role}</p>
+          <p className="text-[16px] leading-normal font-semibold text-brand">
+            {p.name}
+          </p>
+          <p className="text-[14px] leading-normal text-body">{p.role}</p>
         </div>
       </div>
     </div>
@@ -87,7 +112,8 @@ export function Testimonials() {
   }, []);
 
   const go = useCallback(
-    (i: number) => setIndex(((i % (maxIndex + 1)) + (maxIndex + 1)) % (maxIndex + 1)),
+    (i: number) =>
+      setIndex(((i % (maxIndex + 1)) + (maxIndex + 1)) % (maxIndex + 1)),
     [maxIndex],
   );
 
@@ -98,7 +124,6 @@ export function Testimonials() {
   }, [index, paused, go]);
 
   const pitch = cardW + GAP;
-  // keep the active group centred in the viewport
   const offset = -(perView * cardW + (perView - 1) * GAP) / 2 - index * pitch;
   const pct = (index + perView) / n;
 
@@ -108,7 +133,7 @@ export function Testimonials() {
   };
 
   return (
-    <section className="relative mt-20 sm:mt-24 md:mt-28 lg:mt-[150px]">
+    <section className="relative mt-20 sm:mt-24 md:mt-28 lg:mt-37.5">
       <div className="container-x">
         <SectionHeading
           tag="Testimonial"
@@ -120,13 +145,15 @@ export function Testimonials() {
             </>
           }
         >
-          Nothing speaks louder than the voices of satisfied customers. At inforisen, we pride ourselves on
-          <br className="hidden md:block" /> the positive impacts we&apos;ve made on our clients.
+          Nothing speaks louder than the voices of satisfied customers. At
+          inforisen, we pride ourselves on
+          <br className="hidden md:block" /> the positive impacts we&apos;ve
+          made on our clients.
         </SectionHeading>
       </div>
 
       <div
-        className="relative mt-10 overflow-hidden sm:mt-12 md:mt-14 lg:mt-[60px]"
+        className="relative mt-10 overflow-hidden sm:mt-12 md:mt-14 lg:mt-15"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         role="region"
@@ -151,9 +178,9 @@ export function Testimonials() {
       </div>
 
       {/* progress bar */}
-      <div className="container-x mt-8 sm:mt-10 md:mt-[60px]">
+      <div className="container-x mt-8 sm:mt-10 md:mt-15">
         <div className="relative h-5">
-          <div className="absolute inset-x-0 top-[5px] h-2.5 rounded-full bg-[#8c8c8c]/25" />
+          <div className="absolute inset-x-0 top-1.25 h-2.5 rounded-full bg-[#8c8c8c]/25" />
           <motion.div
             className="absolute top-1.5 left-0 h-2 rounded-full bg-[linear-gradient(90deg,#4bf2b7,#ff8a3d_42%,#fdf5a6_96%)]"
             animate={{ width: `${pct * 100}%` }}
@@ -168,7 +195,7 @@ export function Testimonials() {
               className="absolute top-0 h-5 w-4 -translate-x-1/2"
               style={{ left: `${((i + 1) / n) * 100}%` }}
             >
-              <span className="mx-auto block h-[18px] w-px bg-[#f1f1f1]" />
+              <span className="mx-auto block h-4.5 w-px bg-[#f1f1f1]" />
             </button>
           ))}
           <motion.span
@@ -224,7 +251,7 @@ const DOT_Y = [115, 299, 483, 668];
 export function Countries() {
   return (
     <section
-      className="relative overflow-hidden py-16 sm:py-[72px] md:py-20 lg:pt-20 lg:pb-[100px]"
+      className="relative overflow-hidden py-16 sm:py-18 md:py-20 lg:pt-20 lg:pb-25"
       style={{
         background:
           "radial-gradient(farthest-corner at 100% 99%, rgba(255,138,61,0.3) 0%, rgba(0,0,0,0) 50%, rgba(255,138,61,0.3) 100%)",
@@ -235,37 +262,50 @@ export function Countries() {
           tag="SMM Panel Provider"
           title={
             <>
-              Best SMM Panel Provider <span className="text-brand">By Countries</span>
+              Best SMM Panel Provider{" "}
+              <span className="text-brand">By Countries</span>
             </>
           }
         >
-          The best SMM panel provider by country varies based on specific needs and preferences,
-          <br className="hidden md:block" /> but several stand out in key regions
+          The best SMM panel provider by country varies based on specific needs
+          and preferences,
+          <br className="hidden md:block" /> but several stand out in key
+          regions
         </SectionHeading>
 
         {/* Timeline */}
-        <div className="relative mt-10 w-full sm:mt-12 md:mt-16 2xl:mt-[126px] 2xl:h-[778px]">
+        <div className="relative mt-10 w-full sm:mt-12 md:mt-16 2xl:mt-31.5 2xl:h-194.5">
           {/* connector (desktop) */}
           <motion.div
-            className="absolute top-[-27px] left-[31.5%] hidden h-[808px] w-[37%] 2xl:block"
+            className="absolute top-6.75 left-[31.5%] hidden h-202 w-[37%] 2xl:block"
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             whileInView={{ clipPath: "inset(0 0 0% 0)" }}
             viewport={{ once: true, margin: "-120px" }}
             transition={{ duration: 1.6, ease: [0.65, 0, 0.35, 1] }}
           >
-            <img  loading="lazy" src="/img/countries/connector.svg" alt="" aria-hidden className="size-full" />
+            <Image
+              loading="lazy"
+              src="/img/countries/connector.svg"
+              alt=""
+              aria-hidden
+              className="size-full"
+            />
             {DOT_Y.map((y, i) => (
               <span
                 key={y}
                 aria-hidden
                 className="absolute left-1/2 size-6 -translate-x-1/2 animate-ping rounded-full bg-brand/60"
-                style={{ top: y - 12, animationDuration: "2.4s", animationDelay: `${i * 0.5}s` }}
+                style={{
+                  top: y - 12,
+                  animationDuration: "2.4s",
+                  animationDelay: `${i * 0.5}s`,
+                }}
               />
             ))}
           </motion.div>
 
           {/* vertical line (mobile/tablet) */}
-          <div className="absolute top-0 bottom-0 left-[11px] w-1 rounded bg-[linear-gradient(#fdf5a6,#ff8a3d)] opacity-70 md:left-1/2 md:-translate-x-1/2 2xl:hidden" />
+          <div className="absolute top-0 bottom-0 left-2.75 w-1 rounded bg-[linear-gradient(#fdf5a6,#ff8a3d)] opacity-70 md:left-1/2 md:-translate-x-1/2 2xl:hidden" />
 
           <div className="flex flex-col gap-6 sm:gap-7 md:gap-8 2xl:block">
             {CARDS.map((c, i) => (
@@ -274,52 +314,69 @@ export function Countries() {
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: i * 0.06 }}
-                className={`gborder relative ml-9 p-6 backdrop-blur-md transition-transform duration-500 hover:-translate-y-1 sm:ml-10 sm:p-8 md:ml-0 md:w-[calc(50%-32px)] md:p-7 lg:p-10 2xl:absolute 2xl:top-[var(--y)] 2xl:ml-0 2xl:min-h-[202px] 2xl:w-[42.64%] ${
+                transition={{
+                  duration: 0.5,
+                  ease: [0.22, 1, 0.36, 1],
+                  delay: i * 0.06,
+                }}
+                className={`gborder relative ml-9 p-6 backdrop-blur-md transition-transform duration-500 hover:-translate-y-1 sm:ml-10 sm:p-8 md:ml-0 md:w-[calc(50%-32px)] md:p-7 lg:p-10 2xl:absolute 2xl:top-(--y) 2xl:ml-0 2xl:min-h-50.5 2xl:w-[42.64%] ${
                   c.side === "left"
-                    ? "rounded-[16px] md:self-start 2xl:left-0 2xl:rounded-l-none"
-                    : "rounded-[16px] md:self-end 2xl:right-0 2xl:rounded-r-none"
+                    ? "rounded-2xl md:self-start 2xl:left-0 2xl:rounded-l-none"
+                    : "rounded-2xl md:self-end 2xl:right-0 2xl:rounded-r-none"
                 }`}
                 style={{
-                  ["--gb-fill" as string]: "linear-gradient(rgba(255,255,255,0.05), rgba(255,255,255,0.05))",
-                  ["--gb" as string]: "linear-gradient(135deg, rgba(253,245,166,0.7), rgba(255,138,61,0.7))",
+                  ["--gb-fill" as string]:
+                    "linear-gradient(rgba(255,255,255,0.05), rgba(255,255,255,0.05))",
+                  ["--gb" as string]:
+                    "linear-gradient(135deg, rgba(253,245,166,0.7), rgba(255,138,61,0.7))",
                   ["--y" as string]: `${c.y - 377}px`,
                 }}
                 data-side={c.side}
               >
                 <span
                   aria-hidden
-                  className={`absolute top-8 -left-[31px] size-4 sm:-left-[35px] rounded-full border-4 border-black bg-brand 2xl:hidden ${
-                    c.side === "left" ? "md:left-auto md:-right-10" : "md:-left-10"
+                  className={`absolute top-8 -left-7.75 size-4 sm:-left-8.75 rounded-full border-4 border-black bg-brand 2xl:hidden ${
+                    c.side === "left"
+                      ? "md:left-auto md:-right-10"
+                      : "md:-left-10"
                   }`}
                 />
-                <div className="flex max-w-[494px] flex-col gap-2">
-                  <h3 className="text-[20px] leading-[1.5] font-semibold text-brand">{c.title}</h3>
-                  <p className="text-[14px] leading-[1.5] text-body">{c.body}</p>
+                <div className="flex max-w-123.5 flex-col gap-2">
+                  <h3 className="text-[20px] leading-normal font-semibold text-brand">
+                    {c.title}
+                  </h3>
+                  <p className="text-[14px] leading-normal text-body">
+                    {c.body}
+                  </p>
                 </div>
               </motion.article>
             ))}
           </div>
         </div>
 
-        <Reveal className="relative mt-10 w-full max-w-[888px] sm:mt-12 2xl:mt-[80px]">
-          <div className="flex flex-col items-center gap-4 rounded-[16px] bg-white/5 p-6 text-center backdrop-blur-md sm:p-8">
-            <p className="text-[14px] leading-[1.5] font-medium text-snow">
-              These providers excel in their respective countries by offering tailored solutions, understanding local
-              dynamics, and delivering <br className="hidden lg:block" />
-              results that meet the unique needs of businesses and individuals in the{" "}
-              <span className="text-brand">UK, USA, India, and Bangladesh.</span>
+        <Reveal className="relative mt-10 w-full max-w-222 sm:mt-12 2xl:mt-20">
+          <div className="flex flex-col items-center gap-4 rounded-2xl bg-white/5 p-6 text-center backdrop-blur-md sm:p-8">
+            <p className="text-[14px] leading-normal font-medium text-snow">
+              These providers excel in their respective countries by offering
+              tailored solutions, understanding local dynamics, and delivering{" "}
+              <br className="hidden lg:block" />
+              results that meet the unique needs of businesses and individuals
+              in the{" "}
+              <span className="text-brand">
+                UK, USA, India, and Bangladesh.
+              </span>
             </p>
             <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
               {FLAGS.map((f, i) => (
-                <motion.img loading="lazy"
+                <motion.img
+                  loading="lazy"
                   key={f.src}
                   src={`/img/countries/${f.src}.webp`}
                   alt={f.label}
                   title={f.label}
                   width={100}
                   height={58}
-                  className="h-10 w-[68px] rounded-[4px] object-cover sm:h-[58px] sm:w-[100px]"
+                  className="h-10 w-17 rounded-sm object-cover sm:h-14.5 sm:w-25"
                   initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}

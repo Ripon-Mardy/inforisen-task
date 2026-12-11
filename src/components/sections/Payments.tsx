@@ -32,22 +32,26 @@ const DOTS = [
 
 export function PaymentMethods() {
   return (
-    <section className="relative mt-20 lg:mt-[150px]">
+    <section className="relative mt-20 lg:mt-37.5">
       <div className="container-x flex flex-col items-center">
         <div className="flex flex-col items-center gap-8">
           <SectionHeading
             tag="Payment Methods"
             title={
               <>
-                <span className="text-brand">10+ Payment Methods Available</span>
+                <span className="text-brand">
+                  10+ Payment Methods Available
+                </span>
                 <br />
                 For International User and Local Users
               </>
             }
           >
-            Visa, Mastercard, American Express, UnionPay, bKash, Nagad, Rocket, Upay, OK Wallet, Tap, Islamic
-            Wallet, CellFin, MTB, CityTouch, Dmoney, MCash, DBL Nexus, and MeghnaPlay — all accepted.
-            <br className="hidden md:block" /> Every transaction is verified through Pay Station and EPS gateways.
+            Visa, Mastercard, American Express, UnionPay, bKash, Nagad, Rocket,
+            Upay, OK Wallet, Tap, Islamic Wallet, CellFin, MTB, CityTouch,
+            Dmoney, MCash, DBL Nexus, and MeghnaPlay — all accepted.
+            <br className="hidden md:block" /> Every transaction is verified
+            through Pay Station and EPS gateways.
           </SectionHeading>
           <Reveal delay={0.1}>
             <a href="#" className="btn-primary group">
@@ -58,8 +62,9 @@ export function PaymentMethods() {
         </div>
 
         {/* Orbit of payment logos (1400 x 524 in design) */}
-        <div className="relative mt-6 aspect-[1400/524] w-full max-w-[1400px] [container-type:inline-size] [--u:calc(100cqw/1400)] md:mt-0">
-          <motion.img loading="lazy"
+        <div className="relative mt-6 aspect-1400/524 w-full max-w-350 @container [--u:calc(100cqw/1400)] md:mt-0">
+          <motion.img
+            loading="lazy"
             src="/img/paymethods/arcs.svg"
             alt=""
             aria-hidden
@@ -90,13 +95,24 @@ export function PaymentMethods() {
             <motion.div
               key={l.src}
               className="absolute"
-              style={{ left: u(l.x - 14), top: u(l.y - 14), width: u(109), height: u(109) }}
+              style={{
+                left: u(l.x - 14),
+                top: u(l.y - 14),
+                width: u(109),
+                height: u(109),
+              }}
               initial={{ opacity: 0, scale: 0.95, y: 16 }}
               whileInView={{ opacity: 1, scale: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
-              transition={{ type: "spring", stiffness: 180, damping: 14, delay: 0.2 + i * 0.07 }}
+              transition={{
+                type: "spring",
+                stiffness: 180,
+                damping: 14,
+                delay: 0.2 + i * 0.07,
+              }}
             >
-              <motion.img loading="lazy"
+              <motion.img
+                loading="lazy"
                 src={`/img/paymethods/${l.src}.webp`}
                 alt={l.label}
                 title={l.label}
@@ -114,42 +130,89 @@ export function PaymentMethods() {
 /* ───────── Payments ───────── */
 
 const PAY_STATION = [
-  "Visa", "Mastercard", "American Express", "UnionPay", "bKash", "Nagad", "Rocket", "Upay",
-  "OK Wallet", "Tap", "Islamic Wallet", "CellFin", "MTB", "CityTouch", "Dmoney", "MCash",
+  "Visa",
+  "Mastercard",
+  "American Express",
+  "UnionPay",
+  "bKash",
+  "Nagad",
+  "Rocket",
+  "Upay",
+  "OK Wallet",
+  "Tap",
+  "Islamic Wallet",
+  "CellFin",
+  "MTB",
+  "CityTouch",
+  "Dmoney",
+  "MCash",
 ];
 const EPS = [
-  "Visa", "Mastercard", "American Express", "DBBL Nexus", "UnionPay", "Rocket", "OK Wallet",
-  "bKash", "Tap", "MeghnaPay", "Nagad", "MCash", "Upay", "CellFin",
+  "Visa",
+  "Mastercard",
+  "American Express",
+  "DBBL Nexus",
+  "UnionPay",
+  "Rocket",
+  "OK Wallet",
+  "bKash",
+  "Tap",
+  "MeghnaPay",
+  "Nagad",
+  "MCash",
+  "Upay",
+  "CellFin",
 ];
 
-function Tile({ n, label, i, wide }: { n: number; label: string; i: number; wide?: boolean }) {
+function Tile({
+  n,
+  label,
+  i,
+  wide,
+}: {
+  n: number;
+  label: string;
+  i: number;
+  wide?: boolean;
+}) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 16, scale: 0.9 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, margin: "-30px" }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: (i % 8) * 0.05 }}
+      transition={{
+        duration: 0.5,
+        ease: [0.22, 1, 0.36, 1],
+        delay: (i % 8) * 0.05,
+      }}
       whileHover={{ y: -3 }}
-      className={`group relative overflow-hidden rounded-[12px] ${wide ? "aspect-[178.5/100]" : "aspect-[155/100]"}`}
+      className={`group relative overflow-hidden rounded-xl ${wide ? "aspect-178.5/100" : "aspect-155/100"}`}
     >
-      <img         loading="lazy" src={`/img/payments/tile${String(n).padStart(2, "0")}.webp`}
+      <img
+        loading="lazy"
+        src={`/img/payments/tile${String(n).padStart(2, "0")}.webp`}
         alt={label}
         title={label}
         className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
       />
-      <span className="pointer-events-none absolute inset-0 rounded-[12px] ring-1 ring-brand/0 transition-[box-shadow] duration-300 ring-inset group-hover:ring-brand group-hover:shadow-[0_0_24px_rgba(255,138,61,0.35)]" />
+      <span className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-brand/0 transition-shadow duration-300 ring-inset group-hover:ring-brand group-hover:shadow-[0_0_24px_rgba(255,138,61,0.35)]" />
     </motion.div>
   );
 }
 
 export function Payments() {
   return (
-    <section className="relative mt-24 lg:mt-[150px]">
-      <div className="container-x flex flex-col gap-24 lg:gap-[150px]">
+    <section className="relative mt-24 lg:mt-37.5">
+      <div className="container-x flex flex-col gap-24 lg:gap-37.5">
         {/* Pay Station */}
         <div className="relative rounded-[20px] border-2 border-brand p-4 pt-10 sm:p-10">
-          <div className="absolute -top-[62px] left-6 h-[87px] w-[210px] rounded-[16px] bg-black sm:left-[120px]">
-            <img  loading="lazy" src="/img/payments/paystation.webp" alt="Verified by Pay Station" className="size-full" />
+          <div className="absolute -top-15.5 left-6 h-21.75 w-52.5 rounded-2xl bg-black sm:left-30">
+            <img
+              loading="lazy"
+              src="/img/payments/paystation.webp"
+              alt="Verified by Pay Station"
+              className="size-full"
+            />
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8 lg:gap-x-3 lg:gap-y-10">
             {PAY_STATION.map((l, i) => (
@@ -160,8 +223,13 @@ export function Payments() {
 
         {/* EPS */}
         <div className="relative rounded-[20px] border-2 border-brand bg-black p-4 pt-12 sm:p-10">
-          <div className="absolute -top-[78px] left-4 h-[108px] w-[min(410px,calc(100%-32px))] sm:left-[120px]">
-            <img  loading="lazy" src="/img/payments/eps.webp" alt="Pay with EPS" className="size-full object-contain object-left" />
+          <div className="absolute -top-19.5 left-4 h-27 w-[min(410px,calc(100%-32px))] sm:left-30">
+            <img
+              loading="lazy"
+              src="/img/payments/eps.webp"
+              alt="Pay with EPS"
+              className="size-full object-contain object-left"
+            />
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7 lg:gap-x-3 lg:gap-y-10">
             {EPS.map((l, i) => (
